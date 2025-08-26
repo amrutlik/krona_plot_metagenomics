@@ -1,0 +1,81 @@
+🧪 Instructions: Generate Krona Plot from QIIME2 Taxa Barplot
+🔧 Prerequisites:
+KronaTools installed (includes ktImportText)
+
+QIIME2 output folder (with taxa-bar-plots.qzv extracted or viewed)
+
+krona_input.py script (custom script to format Krona input)
+
+✅ Step-by-Step:
+Step 1: Extract Level-7 Taxonomic Data
+Go to the taxa-bar-plots output folder from QIIME2.
+
+Open or extract the highest level taxonomy file, typically named like:
+
+pgsql
+Copy
+Edit
+level-7.csv
+Step 2: Prepare Script
+Place the krona_input.py script in the same directory as level-7.csv.
+
+Step 3: Generate Krona Input
+Run the script using:
+
+bash
+Copy
+Edit
+python krona_input.py
+This will generate a file named:
+
+Copy
+Edit
+krona_input.tsv
+Step 4: Rearrange the Data
+Open krona_input.tsv in Excel or similar.
+
+Rearrange columns according to your Krona-compatible format (refer to the provided example).
+
+Usually: [SampleID] [Count] [Taxonomy Levels...]
+
+Step 5: Split by Sample (if needed)
+If the file contains multiple samples:
+
+Filter the data by each SampleID.
+
+For each sample, copy columns from column 2 onward (Count + Taxonomic levels).
+
+Step 6: Save Sample-wise TSV Files
+For each sample:
+
+Run:
+
+bash
+Copy
+Edit
+nano sample_id.tsv
+Paste the sample-specific data and save.
+
+Repeat for all samples.
+
+Step 7: Generate Krona Plot
+Use ktImportText to generate the plot:
+
+bash
+Copy
+Edit
+ktImportText -o krona_plot.html sample1.tsv sample2.tsv sample3.tsv ...
+Example:
+
+bash
+Copy
+Edit
+ktImportText -o krona_plot.html 25B214-5G_014_350_S1.tsv 25B214-5G_014_351_S2.tsv 25B214-5G_014_352_S3.tsv
+Step 8: View Output
+The result will be:
+
+Copy
+Edit
+krona_plot.html
+Open this file in a web browser to interactively explore the taxonomic composition.
+
